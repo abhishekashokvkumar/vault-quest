@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vault Quest — TV</title>
+  <link rel="stylesheet" href="tv.css">
+</head>
+<body>
+  <!-- Slim HUD: title/timer · objective + team keys · players · join URL -->
+  <header id="hud" class="hud">
+    <div class="hud-title">
+      <span class="game-title">VAULT QUEST</span>
+      <span class="hud-pills">
+        <span id="playerCountBadge" class="pill">0/8</span>
+        <span id="timerBadge" class="pill pill-muted">00:00</span>
+      </span>
+      <span id="crateBadge" class="pill pill-crate" title="A new supply crate drops on the map every few minutes">NEXT CRATE <b id="crateBadgeTime">5:00</b></span>
+    </div>
+
+    <div class="hud-mission">
+      <div id="objectiveBar" class="objective-text">Waiting for players to join…</div>
+      <div id="keysRow" class="keys-row">
+        <div id="keyBoss" class="key-pill"><span class="key-icon" data-key="boss"></span><span>BOSS</span><strong id="keyBossCount">0/3</strong></div>
+        <div id="keyIron" class="key-pill"><span class="key-icon" data-key="iron"></span><span>IRON</span><strong id="keyIronCount">0/3</strong></div>
+        <div id="keyDiamond" class="key-pill"><span class="key-icon" data-key="diamond"></span><span>DIAMOND</span><strong id="keyDiamondCount">0/1</strong></div>
+      </div>
+      <!-- Stage 2: Gold Defence HUD row -->
+      <div id="goldHudRow" class="gold-hud-row hidden">
+        <div id="goldBarPill" class="gold-pill-tv">
+          <span id="tvGoldIcon" class="key-icon"></span>
+          <span>GOLD</span>
+          <div class="gold-meter"><i id="tvGoldMeterFill" style="width:100%"></i></div>
+          <strong id="tvGoldPct">100%</strong>
+        </div>
+        <div id="banditCountPill" class="key-pill bandit-pill-tv">
+          <span id="tvBanditIcon" class="key-icon"></span>
+          <span>BANDITS</span>
+          <strong id="tvBanditCount">20/20</strong>
+        </div>
+      </div>
+      <!-- Level 3: Laser Maze HUD row, filled by tv.js -->
+      <div id="mazeHudRow" class="gold-hud-row hidden"></div>
+    </div>
+
+    <div id="playerCards" class="player-cards" aria-label="Players"></div>
+
+    <div class="hud-join">
+      <span class="join-label">JOIN ON PHONE</span>
+      <code id="joinUrlText">…</code>
+      <span class="top-actions">
+        <button id="soundBtn" type="button" class="icon-btn">SFX ON</button>
+        <button id="restartBtn" type="button" class="icon-btn" aria-haspopup="dialog">RESET</button>
+      </span>
+    </div>
+  </header>
+
+  <!-- One shared view of the whole map -->
+  <main id="stage" class="stage">
+    <canvas id="mapCanvas" aria-label="Game map"></canvas>
+
+    <!-- Small but scannable QR in the dark bottom-left corner of the map during play -->
+    <div id="cornerQr" class="corner-qr hidden">
+      <span class="corner-qr-label">SCAN TO JOIN</span>
+      <canvas id="cornerQrCanvas" width="160" height="160"></canvas>
+    </div>
+
+    <div id="bannerStack" class="banner-stack" aria-live="polite"></div>
+
+    <!-- VQ6: Portal 5s countdown overlay -->
+    <div id="portalOverlay" class="portal-overlay hidden" role="status" aria-live="assertive">
+      <div id="portalOvBadge" class="portal-ov-badge">PORTAL ACTIVATED</div>
+      <div class="portal-ov-row">
+        <div class="portal-ov-text">
+          <strong id="portalOvTitle">WARPING TO GOLD DEFENCE</strong>
+          <span id="portalOvSub">All players move to the Gold Arena</span>
+        </div>
+        <div id="portalOvNum" class="portal-ov-num">5</div>
+      </div>
+      <div class="portal-ov-track"><div id="portalOvBar" class="portal-ov-bar"></div></div>
+    </div>
+
+    <!-- VQ4: shown while the TV has lost the game server (it reconnects and re-syncs by itself) -->
+    <div id="tvReconnect" class="tv-reconnect hidden" role="status">RECONNECTING TO THE GAME SERVER…</div>
+
+    <!-- Lobby card (0 players) over the map -->
+    <section id="lobbyPanel" class="lobby-panel">
+      <div class="lobby-card">
+        <div class="lobby-qr-center">
+          <span class="lobby-qr-badge">SCAN TO JOIN</span>
+          <div class="lobby-qr-frame"><canvas id="lobbyQrCanvas" width="260" height="260"></canvas></div>
+          <div id="lobbyUrlBig" class="lobby-url-big">…</div>
+          <span class="lobby-hint">Phone camera → QR. Or press a gamepad button / arrow keys here.</span>
+        </div>
+        <div class="lobby-info">
+          <h1>VAULT QUEST</h1>
+          <p class="lobby-sub">1–8 player co-op · everyone on one map</p>
+          <ol class="lobby-steps">
+            <li><strong>Maze &amp; Open Area:</strong> open crates (gear, <b>Medkits +5♥</b>, <b>Speed</b> &amp; <b>Strength</b> potions), beat <b>3 Maze Bosses</b> and <b>3 Iron Giants</b>.</li>
+            <li><strong>Battle Field:</strong> slay the <b>Mega Boss</b> for the <b>Diamond Key</b> and unlock the <b>Diamond Vault</b>.</li>
+            <li><strong>Portal → Gold Defence:</strong> defeat all <b>20 Bandits</b> before they carry off the Gold Pile. The villagers thank you with <b>diamond gear</b>.</li>
+            <li><strong>Laser Maze:</strong> defeat guards and pull levers to switch off <b>3 Lasers</b>, then beat <b>three big bosses</b> to win!</li>
+          </ol>
+          <p class="lobby-armour">Your colour = your armour: <i style="--c:#9a6434"></i>wooden <i style="--c:#ea7a2e"></i>copper <i style="--c:#b8c2cc"></i>iron <i style="--c:#22d3ee"></i>diamond <i style="--c:#2b2233"></i>netherite</p>
+        </div>
+        <section class="lb lb-lobby" aria-labelledby="lobbyLbTitle">
+          <h2 id="lobbyLbTitle" class="lb-title">FASTEST WINS</h2>
+          <div id="lobbyLbTabs" class="lb-tabs" role="tablist" aria-label="Number of players"></div>
+          <ol id="lobbyLbList" class="lb-list" role="tabpanel" tabindex="0" aria-live="polite"></ol>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <!-- Win / defeat overlay -->
+  <div id="endOverlay" class="end-overlay hidden" role="dialog" aria-modal="true">
+    <div class="end-card">
+      <div id="endBadge" class="end-badge">DIAMOND VAULT UNLOCKED</div>
+      <h2 id="endTitle">VICTORY!</h2>
+      <p id="endSubtitle">Your team opened the Diamond Vault!</p>
+      <div id="endTime" class="end-time">Time: 00:00</div>
+      <div id="endRecord" class="end-record hidden">NEW RECORD!</div>
+      <div class="end-body">
+        <div id="endStats" class="end-stats"></div>
+        <section id="endLb" class="lb lb-end hidden" aria-labelledby="endLbTitle">
+          <h3 id="endLbTitle" class="lb-title">FASTEST WINS</h3>
+          <div id="endLbTabs" class="lb-tabs" role="tablist" aria-label="Number of players"></div>
+          <ol id="endLbList" class="lb-list" role="tabpanel" tabindex="0"></ol>
+          <div id="endLbYours" class="lb-yours hidden"></div>
+        </section>
+      </div>
+      <button id="playAgainBtn" type="button" class="play-again-btn">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <!-- VQ1: confirm before RESET drops players -->
+  <dialog id="resetDialog" class="reset-dialog" closedby="any" aria-labelledby="resetDialogTitle">
+    <h2 id="resetDialogTitle">Start a fresh game?</h2>
+    <p id="resetDialogMsg">Offline players are removed; connected phones stay in. The fastest-wins board is kept.</p>
+    <form method="dialog" class="reset-actions">
+      <button type="submit" class="icon-btn" autofocus>CANCEL</button>
+      <button id="resetKickAllBtn" type="button" class="icon-btn danger" title="Free every slot; phones that are really there rejoin by themselves">RESET &amp; KICK EVERYONE</button>
+      <button id="resetConfirmBtn" type="button" class="icon-btn primary">RESET GAME</button>
+    </form>
+  </dialog>
+
+  <script src="qr.js"></script>
+  <script src="shared.js"></script>
+  <script src="tv.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "lan-vault-game",
+  "version": "3.0.0",
+  "description": "1-8 player LAN party co-op dungeon game: phones/iPads as controllers, TV shows one shared map.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "npm run -s test:map > /dev/null && node --test test/*.test.js",
+    "test:map": "node -e \"const m = require('./lib/map'); const r = m.validateMap(); console.log('Map OK', JSON.stringify(r)); console.log(m.ASCII.join('\\n'))\"",
+    "test:walls": "node --test test/walls.test.js",
+    "test:crates": "node --test test/crates.test.js",
+    "test:leaderboard": "node --test test/leaderboard.test.js",
+    "test:slots": "node --test test/slots.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {}
+}

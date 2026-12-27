@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Vault Quest — Controller</title>
+  <link rel="stylesheet" href="phone.css">
+</head>
+<body>
+  <!-- Connecting / Full Overlay -->
+  <div id="statusScreen" class="status-screen">
+    <div class="status-card">
+      <h1 id="statusTitle">JOINING GAME…</h1>
+      <p id="statusMsg">Connecting to the TV host on your LAN…</p>
+      <div id="statusActions" class="status-actions hidden">
+        <button id="retryJoinBtn" type="button" class="btn-primary">TRY AGAIN</button>
+        <a href="tv" class="btn-secondary">WATCH TV VIEW</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Controller UI -->
+  <div id="controllerApp" class="controller-app hidden">
+    <!-- Top Identity + Vitals Strip -->
+    <header class="hud-header">
+      <div class="player-identity">
+        <div id="playerNumberBig" class="player-num-badge">P1</div>
+        <div class="identity-meta">
+          <div id="playerColorLabel" class="player-color-name">WOODEN ARMOUR</div>
+          <div class="vitals-row">
+            <span id="heartIconWrap" class="inline-icon"></span>
+            <strong id="hpText">20 / 20</strong>
+            <span class="sep">·</span>
+            <span id="reviveIconWrap" class="inline-icon"></span>
+            <strong id="revivesText">3</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dungeon keys (Stage 1) -->
+      <div id="dungeonKeysStrip" class="team-keys-strip">
+        <div class="mini-key" id="mkBoss"><span data-k="boss"></span><strong id="mkBossVal">0/3</strong></div>
+        <div class="mini-key" id="mkIron"><span data-k="iron"></span><strong id="mkIronVal">0/3</strong></div>
+        <div class="mini-key" id="mkDiamond"><span data-k="diamond"></span><strong id="mkDiamondVal">0/1</strong></div>
+      </div>
+
+      <!-- Gold Defence status (Stage 2) -->
+      <div id="goldDefenceStrip" class="team-keys-strip hidden">
+        <div class="mini-key gold-pill" id="mkGold"><span id="mkGoldIcon"></span><strong id="mkGoldVal">GOLD 100%</strong></div>
+        <div class="mini-key bandit-pill" id="mkBandits"><span id="mkBanditIcon"></span><strong id="mkBanditsVal">20/20</strong></div>
+      </div>
+
+      <!-- Laser maze status (level 3), filled by phone.js -->
+      <div id="mazeStrip" class="team-keys-strip hidden"></div>
+
+      <span class="header-btns">
+        <button id="lbBtn" type="button" class="lb-btn" aria-haspopup="dialog">TOP TIMES</button>
+        <button id="leaveBtn" type="button" class="leave-btn" title="Leave game slot">LEAVE</button>
+      </span>
+    </header>
+
+    <!-- Health Progress Bar + Live Toast -->
+    <div class="hp-meter-wrap">
+      <div id="hpMeterFill" class="hp-meter-fill" style="width: 100%"></div>
+    </div>
+
+    <div id="toastStrip" class="toast-strip">Find supply crates and defeat 3 Maze Bosses!</div>
+
+    <!-- VQ6: Portal countdown strip (5 s -> Gold Defence) -->
+    <div id="phonePortalBanner" class="phone-portal-banner hidden" role="status">
+      <div class="portal-banner-row">
+        <strong id="phonePortalText">PORTAL TO GOLD DEFENCE IN 5s!</strong>
+      </div>
+      <div class="portal-bar-track"><div id="phonePortalBar" class="portal-bar-fill"></div></div>
+    </div>
+
+    <!-- Gear Strip -->
+    <section class="gear-strip" aria-label="Equipped gear">
+      <div id="gearSword" class="gear-card">
+        <span class="g-icon"></span>
+        <div class="g-meta">
+          <span class="g-label">SWORD</span>
+          <strong class="g-val">Fist · 0.5</strong>
+        </div>
+      </div>
+      <div id="gearArmour" class="gear-card">
+        <span class="g-icon"></span>
+        <div class="g-meta">
+          <span class="g-label">ARMOUR</span>
+          <strong class="g-val">Wooden -0.5</strong>
+        </div>
+      </div>
+      <div id="gearBow" class="gear-card">
+        <span class="g-icon"></span>
+        <div class="g-meta">
+          <span class="g-label">BOW</span>
+          <strong class="g-val">None</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- VQ5: Consumables Strip (tap to use medkits & potions; shows live 30 s timers) -->
+    <section class="consumables-strip" aria-label="Medkits and potions">
+      <button id="useMedkitBtn" type="button" class="item-btn item-medkit empty">
+        <span id="medkitIcon" class="item-icon"></span>
+        <span class="item-meta">
+          <span class="item-title">MEDKIT</span>
+          <span id="medkitSub" class="item-sub">+5 ♥ · TAP</span>
+        </span>
+        <span id="medkitCount" class="item-badge">0</span>
+      </button>
+
+      <button id="useSpeedBtn" type="button" class="item-btn item-speed empty">
+        <span id="speedIcon" class="item-icon"></span>
+        <span class="item-meta">
+          <span class="item-title">SPEED</span>
+          <span id="speedSub" class="item-sub">1.5× · 30s</span>
+        </span>
+        <span id="speedCount" class="item-badge">0</span>
+        <span id="speedBar" class="item-timer-bar"></span>
+      </button>
+
+      <button id="useStrengthBtn" type="button" class="item-btn item-strength empty">
+        <span id="strengthIcon" class="item-icon"></span>
+        <span class="item-meta">
+          <span class="item-title">STRENGTH</span>
+          <span id="strengthSub" class="item-sub">1.5× · 30s</span>
+        </span>
+        <span id="strengthCount" class="item-badge">0</span>
+        <span id="strengthBar" class="item-timer-bar"></span>
+      </button>
+    </section>
+
+    <!-- Main Touch Pad Area (adapts smoothly to portrait & landscape) -->
+    <main class="controls-deck">
+      <!-- Left: 8-way arrow pad (default) or smooth 360° analog joystick (toggle) -->
+      <div class="pad-zone">
+        <div id="dpad" class="dpad" role="group" aria-label="8-way arrow pad: hold or slide for 45-degree diagonals">
+          <span class="dp-diag dp-ul" data-diag="up-left" aria-hidden="true"></span>
+          <span class="dp dp-up" data-dir="up" aria-hidden="true"></span>
+          <span class="dp-diag dp-ur" data-diag="up-right" aria-hidden="true"></span>
+          <span class="dp dp-left" data-dir="left" aria-hidden="true"></span>
+          <span class="dp-center" aria-hidden="true"></span>
+          <span class="dp dp-right" data-dir="right" aria-hidden="true"></span>
+          <span class="dp-diag dp-dl" data-diag="down-left" aria-hidden="true"></span>
+          <span class="dp dp-down" data-dir="down" aria-hidden="true"></span>
+          <span class="dp-diag dp-dr" data-diag="down-right" aria-hidden="true"></span>
+        </div>
+        <div id="joyBase" class="joy-base hidden" role="application" aria-label="360-degree movement joystick">
+          <span class="joy-cross" data-dir="up">▲</span>
+          <span class="joy-cross" data-dir="down">▼</span>
+          <span class="joy-cross" data-dir="left">◀</span>
+          <span class="joy-cross" data-dir="right">▶</span>
+          <span class="joy-diag jd-ul" aria-hidden="true"></span>
+          <span class="joy-diag jd-ur" aria-hidden="true"></span>
+          <span class="joy-diag jd-dl" aria-hidden="true"></span>
+          <span class="joy-diag jd-dr" aria-hidden="true"></span>
+          <div id="joyKnob" class="joy-knob"></div>
+        </div>
+        <button id="padToggle" type="button" class="pad-toggle">Use joystick (360°)</button>
+      </div>
+
+      <!-- Right: Attack, Bow, Drop -->
+      <div class="action-zone">
+        <div class="secondary-actions">
+          <button id="bowBtn" type="button" class="action-btn btn-bow disabled">
+            <span id="bowBtnIcon"></span>
+            <span class="btn-title">BOW</span>
+            <span id="bowBtnSub" class="btn-sub">NO BOW</span>
+          </button>
+          <button id="dropBtn" type="button" class="action-btn btn-drop">
+            <span id="dropBtnIcon"></span>
+            <span class="btn-title">DROP</span>
+            <span id="dropBtnSub" class="btn-sub">0 EXTRAS</span>
+          </button>
+        </div>
+
+        <button id="attackBtn" type="button" class="action-btn btn-attack">
+          <span id="attackBtnIcon"></span>
+          <span class="btn-title">ATTACK</span>
+          <span id="attackBtnSub" class="btn-sub">0.5 DMG</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Big short toast when the armour (= your colour) changes -->
+    <div id="armourToast" class="armour-toast hidden" role="status"></div>
+
+    <!-- End-of-game banner on phone -->
+    <div id="phoneEndBanner" class="phone-end-banner hidden">
+      <strong id="phoneEndTitle">VICTORY!</strong>
+      <span id="phoneEndSub">Check the TV for match stats</span>
+      <em id="phoneEndRecord" class="phone-end-record hidden">NEW RECORD!</em>
+      <button id="phoneEndLbBtn" type="button" class="lb-btn">SEE TOP TIMES</button>
+    </div>
+  </div>
+
+  <!-- Fastest wins: a light-dismiss sheet with 1P..8P / All tabs -->
+  <dialog id="lbDialog" class="lb-dialog" closedby="any" aria-labelledby="lbDialogTitle">
+    <div class="lb-dialog-head">
+      <h2 id="lbDialogTitle">FASTEST WINS</h2>
+      <form method="dialog"><button type="submit" class="lb-close" aria-label="Close">CLOSE</button></form>
+    </div>
+    <div id="lbTabs" class="lb-tabs" role="tablist" aria-label="Number of players">
+      <button type="button" role="tab" id="lbTab-all" data-tab="all" aria-selected="true" tabindex="0">All</button>
+    </div>
+    <ol id="lbList" class="lb-list" role="tabpanel" aria-labelledby="lbTab-all" tabindex="0"><li class="lb-empty">Loading…</li></ol>
+  </dialog>
+
+  <script src="shared.js"></script>
+  <script src="phone.js"></script>
+</body>
+</html>

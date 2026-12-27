@@ -1,0 +1,376 @@
+{
+  "version": 1,
+  "tilePx": 37,
+  "dpiScale": 2,
+  "sprites": {
+    "hero-wooden": {
+      "file": "hero-wooden.png",
+      "width": 64,
+      "height": 108,
+      "tilesTall": 1.45,
+      "anchorX": 0.505,
+      "anchorY": 0.96,
+      "defaultFacing": 1
+    },
+    "hero-copper": {
+      "file": "hero-copper.png",
+      "width": 64,
+      "height": 108,
+      "tilesTall": 1.45,
+      "anchorX": 0.501,
+      "anchorY": 0.96,
+      "defaultFacing": 1
+    },
+    "hero-iron": {
+      "file": "hero-iron.png",
+      "width": 64,
+      "height": 108,
+      "tilesTall": 1.45,
+      "anchorX": 0.504,
+      "anchorY": 0.96,
+      "defaultFacing": 1
+    },
+    "hero-diamond": {
+      "file": "hero-diamond.png",
+      "width": 65,
+      "height": 108,
+      "tilesTall": 1.45,
+      "anchorX": 0.507,
+      "anchorY": 0.96,
+      "defaultFacing": 1
+    },
+    "hero-netherite": {
+      "file": "hero-netherite.png",
+      "width": 65,
+      "height": 108,
+      "tilesTall": 1.45,
+      "anchorX": 0.51,
+      "anchorY": 0.96,
+      "defaultFacing": 1
+    },
+    "minion": {
+      "file": "minion.png",
+      "width": 79,
+      "height": 106,
+      "tilesTall": 1.4,
+      "anchorX": 0.489,
+      "anchorY": 0.95,
+      "defaultFacing": 1
+    },
+    "maze-boss": {
+      "file": "maze-boss.png",
+      "width": 99,
+      "height": 136,
+      "tilesTall": 1.85,
+      "anchorX": 0.498,
+      "anchorY": 0.95,
+      "defaultFacing": 1
+    },
+    "iron-giant": {
+      "file": "iron-giant.png",
+      "width": 126,
+      "height": 164,
+      "tilesTall": 2.2,
+      "anchorX": 0.488,
+      "anchorY": 0.95,
+      "defaultFacing": 1
+    },
+    "mega-boss": {
+      "file": "mega-boss.png",
+      "width": 171,
+      "height": 194,
+      "tilesTall": 2.6,
+      "anchorX": 0.613,
+      "anchorY": 0.95,
+      "defaultFacing": -1
+    },
+    "bandit-1": {
+      "file": "bandit-1.png",
+      "width": 68,
+      "height": 106,
+      "tilesTall": 1.43,
+      "anchorX": 0.452,
+      "anchorY": 0.95,
+      "defaultFacing": 1
+    },
+    "bandit-2": {
+      "file": "bandit-2.png",
+      "width": 69,
+      "height": 106,
+      "tilesTall": 1.43,
+      "anchorX": 0.395,
+      "anchorY": 0.95,
+      "defaultFacing": 1
+    },
+    "bandit-3": {
+      "file": "bandit-3.png",
+      "width": 66,
+      "height": 108,
+      "tilesTall": 1.46,
+      "anchorX": 0.502,
+      "anchorY": 0.95,
+      "defaultFacing": 1
+    },
+    "bandit-gold": {
+      "file": "bandit-gold.png",
+      "width": 82,
+      "height": 106,
+      "tilesTall": 1.43,
+      "anchorX": 0.471,
+      "anchorY": 0.95,
+      "defaultFacing": 1
+    },
+    "crate": {
+      "file": "crate.png",
+      "width": 82,
+      "height": 74,
+      "tilesTall": 0.95,
+      "anchorX": 0.5,
+      "anchorY": 0.84,
+      "defaultFacing": 1
+    },
+    "vault-closed": {
+      "file": "vault-closed.png",
+      "width": 98,
+      "height": 92,
+      "tilesTall": 1.25,
+      "anchorX": 0.5,
+      "anchorY": 0.84,
+      "defaultFacing": 1
+    },
+    "vault-open": {
+      "file": "vault-open.png",
+      "width": 88,
+      "height": 100,
+      "tilesTall": 1.35,
+      "anchorX": 0.5,
+      "anchorY": 0.84,
+      "defaultFacing": 1
+    },
+    "villager-1": {
+      "file": "villager-1.png",
+      "width": 63,
+      "height": 107,
+      "tilesTall": 1.45,
+      "anchorX": 0.482,
+      "anchorY": 0.96,
+      "defaultFacing": 1
+    },
+    "villager-2": {
+      "file": "villager-2.png",
+      "width": 66,
+      "height": 107,
+      "tilesTall": 1.45,
+      "anchorX": 0.385,
+      "anchorY": 0.96,
+      "defaultFacing": 1
+    },
+    "villager-3": {
+      "file": "villager-3.png",
+      "width": 76,
+      "height": 107,
+      "tilesTall": 1.45,
+      "anchorX": 0.482,
+      "anchorY": 0.96,
+      "defaultFacing": 1
+    },
+    "boss-laser-1": {
+      "file": "boss-laser-1.png",
+      "width": 117,
+      "height": 192,
+      "tilesTall": 2.6,
+      "anchorX": 0.51,
+      "anchorY": 0.95,
+      "defaultFacing": 1
+    },
+    "boss-laser-2": {
+      "file": "boss-laser-2.png",
+      "width": 145,
+      "height": 192,
+      "tilesTall": 2.6,
+      "anchorX": 0.467,
+      "anchorY": 0.95,
+      "defaultFacing": 1
+    },
+    "boss-laser-3": {
+      "file": "boss-laser-3.png",
+      "width": 147,
+      "height": 192,
+      "tilesTall": 2.6,
+      "anchorX": 0.522,
+      "anchorY": 0.95,
+      "defaultFacing": 1
+    },
+    "maze-guard": {
+      "file": "maze-guard.png",
+      "width": 67,
+      "height": 111,
+      "tilesTall": 1.5,
+      "anchorX": 0.563,
+      "anchorY": 0.95,
+      "defaultFacing": -1
+    },
+    "lever-off": {
+      "file": "lever-off.png",
+      "width": 64,
+      "height": 74,
+      "tilesTall": 1,
+      "anchorX": 0.5,
+      "anchorY": 0.84,
+      "defaultFacing": 1
+    },
+    "laser-emitter": {
+      "file": "laser-emitter.png",
+      "width": 40,
+      "height": 74,
+      "tilesTall": 1,
+      "anchorX": 0.5,
+      "anchorY": 0.84,
+      "defaultFacing": 1
+    },
+    "item-sword-wooden": {
+      "file": "item-sword-wooden.png",
+      "width": 58,
+      "height": 59,
+      "tilesTall": 0.8,
+      "anchorX": 0.5,
+      "anchorY": 0.8,
+      "defaultFacing": 1
+    },
+    "lever-on": {
+      "file": "lever-on.png",
+      "width": 64,
+      "height": 74,
+      "tilesTall": 1,
+      "anchorX": 0.5,
+      "anchorY": 0.84,
+      "defaultFacing": 1
+    },
+    "item-armor-wooden": {
+      "file": "item-armor-wooden.png",
+      "width": 65,
+      "height": 53,
+      "tilesTall": 0.72,
+      "anchorX": 0.5,
+      "anchorY": 0.8,
+      "defaultFacing": 1
+    },
+    "item-bow-wooden": {
+      "file": "item-bow-wooden.png",
+      "width": 61,
+      "height": 59,
+      "tilesTall": 0.8,
+      "anchorX": 0.5,
+      "anchorY": 0.8,
+      "defaultFacing": 1
+    },
+    "item-sword-diamond": {
+      "file": "item-sword-diamond.png",
+      "width": 58,
+      "height": 59,
+      "tilesTall": 0.8,
+      "anchorX": 0.5,
+      "anchorY": 0.8,
+      "defaultFacing": 1
+    },
+    "item-sword-netherite": {
+      "file": "item-sword-netherite.png",
+      "width": 58,
+      "height": 59,
+      "tilesTall": 0.8,
+      "anchorX": 0.5,
+      "anchorY": 0.8,
+      "defaultFacing": 1
+    },
+    "item-sword-copper": {
+      "file": "item-sword-copper.png",
+      "width": 58,
+      "height": 59,
+      "tilesTall": 0.8,
+      "anchorX": 0.5,
+      "anchorY": 0.8,
+      "defaultFacing": 1
+    },
+    "item-sword-iron": {
+      "file": "item-sword-iron.png",
+      "width": 58,
+      "height": 59,
+      "tilesTall": 0.8,
+      "anchorX": 0.5,
+      "anchorY": 0.8,
+      "defaultFacing": 1
+    },
+    "item-armor-copper": {
+      "file": "item-armor-copper.png",
+      "width": 65,
+      "height": 53,
+      "tilesTall": 0.72,
+      "anchorX": 0.5,
+      "anchorY": 0.8,
+      "defaultFacing": 1
+    },
+    "item-armor-iron": {
+      "file": "item-armor-iron.png",
+      "width": 65,
+      "height": 53,
+      "tilesTall": 0.72,
+      "anchorX": 0.5,
+      "anchorY": 0.8,
+      "defaultFacing": 1
+    },
+    "item-armor-diamond": {
+      "file": "item-armor-diamond.png",
+      "width": 65,
+      "height": 53,
+      "tilesTall": 0.72,
+      "anchorX": 0.5,
+      "anchorY": 0.8,
+      "defaultFacing": 1
+    },
+    "item-armor-netherite": {
+      "file": "item-armor-netherite.png",
+      "width": 65,
+      "height": 53,
+      "tilesTall": 0.72,
+      "anchorX": 0.5,
+      "anchorY": 0.8,
+      "defaultFacing": 1
+    },
+    "item-bow-iron": {
+      "file": "item-bow-iron.png",
+      "width": 60,
+      "height": 59,
+      "tilesTall": 0.8,
+      "anchorX": 0.5,
+      "anchorY": 0.8,
+      "defaultFacing": 1
+    },
+    "item-bow-diamond": {
+      "file": "item-bow-diamond.png",
+      "width": 61,
+      "height": 59,
+      "tilesTall": 0.8,
+      "anchorX": 0.5,
+      "anchorY": 0.8,
+      "defaultFacing": 1
+    },
+    "item-bow-copper": {
+      "file": "item-bow-copper.png",
+      "width": 60,
+      "height": 59,
+      "tilesTall": 0.8,
+      "anchorX": 0.5,
+      "anchorY": 0.8,
+      "defaultFacing": 1
+    },
+    "item-bow-netherite": {
+      "file": "item-bow-netherite.png",
+      "width": 60,
+      "height": 59,
+      "tilesTall": 0.8,
+      "anchorX": 0.5,
+      "anchorY": 0.8,
+      "defaultFacing": 1
+    }
+  }
+}
